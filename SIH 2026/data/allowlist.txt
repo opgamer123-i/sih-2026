@@ -1,0 +1,12 @@
+# DNSGuard AI - Sample Allowlist
+# Format: one domain per line. Explicitly allowed domains bypass blocklist checks.
+
+allowed.test
+safe-example.test
+google.com
+github.com
+cloudflare.com
+microsoft.com
+wikipedia.org
+apple.com
+amazon.com

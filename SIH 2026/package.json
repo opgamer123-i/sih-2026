@@ -1,0 +1,10 @@
+{
+  "name": "dnsguard-ai-engine",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "\"C:\\Users\\Mukht\\AppData\\Local\\Programs\\Python\\Python314\\python.exe\" -m app.server",
+    "start": "\"C:\\Users\\Mukht\\AppData\\Local\\Programs\\Python\\Python314\\python.exe\" -m app.server",
+    "test": "\"C:\\Users\\Mukht\\AppData\\Local\\Programs\\Python\\Python314\\python.exe\" -m pytest -v tests/"
+  }
+}

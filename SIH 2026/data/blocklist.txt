@@ -1,0 +1,10 @@
+# DNSGuard AI - Sample Blocklist
+# Format: one domain per line. Subdomains (e.g. sub.blocked.test) are automatically blocked.
+
+blocked.test
+example-blocked.test
+malicious-example.test
+phishing-example.test
+bad-domain.test
+adware-tracker.test
+c2-botnet.test

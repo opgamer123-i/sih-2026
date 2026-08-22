@@ -1,0 +1,87 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String          @id @default(uuid())
+  email         String          @unique
+  passwordHash  String          @map("password_hash")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+  
+  connections   DnsConnection[]
+  events        DnsEvent[]
+  devices       Device[]
+  filterRules   FilterRule[]
+
+  @@map("users")
+}
+
+model DnsConnection {
+  id          String     @id @default(uuid())
+  userId      String     @map("user_id")
+  dnsEndpoint String     @map("dns_endpoint")
+  status      String     @default("active") // "active", "inactive"
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events      DnsEvent[]
+
+  @@map("dns_connections")
+  @@index([userId])
+}
+
+model DnsEvent {
+  id           String         @id @default(uuid())
+  userId       String         @map("user_id")
+  connectionId String?        @map("connection_id")
+  domain       String
+  queryType    String         @map("query_type")
+  decision     String         // ALLOWED, BLOCKED, SUSPICIOUS, WARNING
+  category     String         @default("None")
+  responseTime Float          @map("response_time") // in milliseconds
+  clientDevice String         @map("client_device") // device IP or identifier
+  timestamp    DateTime       @default(now())
+
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  connection   DnsConnection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+
+  @@map("dns_events")
+  @@index([userId])
+  @@index([timestamp])
+  @@index([domain])
+  @@index([decision])
+}
+
+model Device {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  name       String
+  identifier String   // client IP
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("devices")
+  @@index([userId])
+}
+
+model FilterRule {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  domain    String
+  action    String   // ALLOW, BLOCK
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("filter_rules")
+  @@index([userId])
+  @@index([domain])
+}

@@ -1,0 +1,25 @@
+server:
+  host: "127.0.0.1"
+  port: 5353
+
+upstream:
+  resolvers:
+    - "1.1.1.1"
+    - "8.8.8.8"
+  timeout: 1.5
+
+cache:
+  enabled: true
+  default_ttl: 300
+  max_entries: 1000
+
+filter:
+  policy: "ALLOWLIST_FIRST" # Priority: ALLOWLIST -> BLOCKLIST -> ALLOW
+  block_response_ip: "0.0.0.0"
+  blocklist_path: "data/blocklist.txt"
+  allowlist_path: "data/allowlist.txt"
+
+logging:
+  level: "INFO"
+  log_to_file: false
+  log_file: "dns_server.log"

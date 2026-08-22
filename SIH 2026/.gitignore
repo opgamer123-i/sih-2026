@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+dns_server.log
+dnsguard.db
+data/cache.db
+.env
+.venv/
+env/
+venv/
